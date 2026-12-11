@@ -8,16 +8,82 @@
 </head>
 <body>
 <header class="nav">
-  <a href="index.html"><strong>ZHANG HUO<strong></a>
+  <a href="index.html" class="brand-name"><strong>ZHANG HUO</strong></a>
   <div class="nav-links">
-    <a href="projects.html">Projects</a>
-    <a href="cv.html">CV</a>
-    <a href="contact.html">Contact</a>
+    <a href="projects.html">PROJECTS</a>
+    <a href="ABOUT.html">ABOUT</a>
   </div>
 </header>
 
-<main class="hero">
-  <img src="img/hero.jpg" alt="Hero">
+<main class="photo-gallery">
+  <button class="arrow prev" id="prev-btn"></button>
+  <img id="current-photo" src="img/hero.jpg" alt="photo">
+  <button class="arrow next" id="next-btn"></button>
 </main>
+
+<script>
+  const photoList = [
+    "img/hero.jpg",
+    "img/p1.jpg",
+    "img/p2.jpg",
+    "img/p3.jpg",
+    "img/p4.jpg",
+    "img/p5.jpg",
+    "img/p6.jpg",
+    "img/p7.jpg",
+    "img/p8.jpg",
+    "img/p9.jpg",
+    "img/color1.jpg",
+    "img/color2.jpg",
+    "img/color3.jpg",
+    "img/color4.jpg",
+    "img/color5.jpg",
+    "img/color6.jpg",
+    "img/color7.jpg",
+    "img/color8.jpg",
+    "img/color9.jpg",
+    "img/color10.jpg"
+  ];
+    let now = 0;
+  const img = document.getElementById("current-photo");
+  const prevBtn = document.getElementById("prev-btn");
+  const nextBtn = document.getElementById("next-btn");
+  const total = photoList.length;
+
+  function showPic(){
+    img.src = photoList[now];
+    // 第一张隐藏左箭头
+    if (now === 0) {
+      prevBtn.classList.add("hidden");
+    } else {
+      prevBtn.classList.remove("hidden");
+    }
+    // 最后一张隐藏右箭头
+    if (now === total - 1) {
+      nextBtn.classList.add("hidden");
+    } else {
+      nextBtn.classList.remove("hidden");
+    }
+  }
+
+  nextBtn.onclick = () => {
+    if (now < total - 1) {
+      now++;
+      showPic();
+    }
+  }
+  prevBtn.onclick = () => {
+    if (now > 0) {
+      now--;
+      showPic();
+    }
+  }
+  showPic();
+</script>
+
+<footer class="footer">
+  © ALL RIGHTS RESERVED ZHANG HUO 2026
+</footer>
+
 </body>
 </html>
