@@ -3,13 +3,14 @@ body{background:#ffffff;color:#222222;font-family:system-ui,sans-serif;line-heig
 a{color:#222222;text-decoration:none}
 a:hover{color:#666}
 
-.nav{position:fixed;top:0;width:100%;padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;background:#ffffffcc;z-index:10}
-.nav-links a{margin-left:1.2rem}
+.nav{position:fixed;top:0;width:100%;padding:3rem 5rem;display:flex;justify-content:flex-start;align-items:center;background:#ffffffcc;z-index:10}
+.nav-links {margin-left:2.8rem}
+.nav-links a{margin-left: 0.8rem}
 
 .hero{width:100vw;height:100vh;display:grid;place-items:center;padding-top:4rem}
-.hero img{max-width:90%;max-height:85vh;object-fit:contain}
+.hero img{max-width:80%;max-height:75vh;object-fit:contain}
 
-.container{max-width:900px;margin:6rem auto 4rem;padding:0 2rem}
+.container{max-width:900px;margin:9rem auto 4rem;padding:0 2rem}
 .project-item{margin:2rem 0}
 .project-item a{font-size:1.2rem}
 .project-item p{margin-top:0.4rem;color:#999}
@@ -19,9 +20,58 @@ li{margin:0.4rem 0}
 .contact p{margin:1rem 0}
 
 .photo-gallery{position:relative;width:100vw;height:100vh;background:#ffffff;display:flex;align-items:center;justify-content:center;padding-top:3rem}
-#current-photo{max-width:88%;max-height:82vh;object-fit:contain}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);background:transparent;border:none;color:#333;font-size:2.4rem;padding:1rem;cursor:pointer}
-.arrow:hover{color:#000}
-.prev{left:1rem}
-.next{right:1rem}
-.arrow:hover{color:#fff}
+#current-photo{max-width:75%;max-height:68vh;object-fit:contain;transform:translateY(-40px);}
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(calc(-50% - 20px));
+  background: transparent;
+  border: none;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  padding: 0;
+}
+.prev::after {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-left: 3px solid #000;
+  border-bottom: 3px solid #000;
+  transform: rotate(45deg);
+  margin-left: 10px;
+}
+.next::after {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-right: 3px solid #000;
+  border-bottom: 3px solid #000;
+  transform: rotate(-45deg);
+  margin-left: 10px;
+}
+.prev {
+  left: 3rem;
+}
+.next {
+  right: 3rem;
+}
+.arrow:hover {
+  opacity: 0.6;
+}
+.brand-name {
+  transform: translate(20px, 0px);
+  display: inline-block;
+}
+.footer {
+  position: fixed;
+  left: 10rem;
+  bottom: 2rem;
+  font-size: 0.7rem;
+  color: #666;
+}
+.arrow.hidden {
+  display: none;
+}
